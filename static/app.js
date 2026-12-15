@@ -24,6 +24,10 @@ function stripGhost() {
   if (ghost && ghost.parentNode === writer) ghost.remove();
 }
 
+function completionSuffix(token, partial) {
+  return token.length > partial.length ? token.slice(partial.length) : "";
+}
+
 function textBeforeCaret() {
   stripGhost();
   const selection = window.getSelection();
@@ -87,9 +91,10 @@ async function fetchPrediction() {
     });
     if (!response.ok) throw new Error("prediction request failed");
     const data = await response.json();
+    const partial = data.partial ?? "";
     suggestions = data.completions.length
       ? data.completions.map((item) => ({
-          completion: item.text,
+          completion: completionSuffix(item.text, partial),
           next: item.next_words[0]?.token || "",
         }))
       : data.next_words.length
