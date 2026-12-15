@@ -81,6 +81,15 @@ def sample_from_logits(
     return int(torch.multinomial(probabilities, 1, generator=generator).item())
 
 
+def probabilities_from_logits(logits: torch.Tensor, *, temperature: float = 1.0) -> torch.Tensor:
+    """Temperature-scaled token probabilities for a single 1-D logits row."""
+    _validate_temperature(temperature)
+    if logits.ndim != 1:
+        raise ValueError("logits must be a 1-D tensor")
+    scaled = logits if temperature == 0 else logits / temperature
+    return torch.softmax(scaled, dim=-1)
+
+
 def top_predictions(
     logits: torch.Tensor,
     tokenizer: Tokenizer,
@@ -89,12 +98,7 @@ def top_predictions(
     temperature: float = 1.0,
 ) -> list[tuple[str, float]]:
     """Return the most likely next tokens with probabilities for the UI."""
-    _validate_temperature(temperature)
-    if logits.ndim != 1:
-        raise ValueError("logits must be a 1-D tensor")
-
-    scaled = logits if temperature == 0 else logits / temperature
-    probabilities = torch.softmax(scaled, dim=-1)
+    probabilities = probabilities_from_logits(logits, temperature=temperature)
     k = min(k, probabilities.numel())
     values, indices = torch.topk(probabilities, k)
     return [
