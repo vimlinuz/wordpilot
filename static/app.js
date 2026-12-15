@@ -76,7 +76,7 @@ function schedulePrediction() {
   suggestions = [];
   index = 0;
   stripGhost();
-  timer = setTimeout(fetchPrediction, 1000);
+  timer = setTimeout(fetchPrediction, 500);
 }
 
 async function fetchPrediction() {

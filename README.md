@@ -69,7 +69,7 @@ nix develop --command python -m wordpilot.api
 ```
 
 Open <http://127.0.0.1:8000>. The page is split into `static/index.html`, `static/styles.css`, and
-`static/app.js`. Predictions call `POST /predict` after a one-second pause.
+`static/app.js`. Predictions call `POST /predict` after a half-second pause.
 
 Keys: Ctrl+] / Ctrl+[ cycle suggestions, Tab accepts, Escape dismisses, Ctrl+Alt+Up / Down change
 temperature.
