@@ -222,7 +222,11 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Downloaded/processed corpora (regenerate with `python -m wordpilot.data.fetch`)
+# Downloaded/processed corpora and checkpoints (generated locally)
 data/raw/
 data/processed/
+data/checkpoints/
+
+# Local agent/skill configuration
+.agents/
 .direnv/

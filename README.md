@@ -22,7 +22,26 @@ python -m wordpilot.data.fetch
 - Training text: `data/processed/shakespeare.txt`
 - Both paths are git-ignored; regenerate them rather than committing them.
 
-Run dataset tests with:
+## Training
+
+Train the word-level GRU on the prepared corpus:
+
+```bash
+python -m wordpilot.train
+```
+
+Quick smoke run (small slice, one epoch, sample with temperature):
+
+```bash
+python -m wordpilot.train --max-tokens 20000 --epochs 1 \
+  --sample-prompt "to be" --temperature 0.8
+```
+
+Key flags: `--window` (context words), `--hidden-dim`, `--embedding-dim`, `--lr`, `--epochs`,
+`--val-frac`, `--max-vocab`, `--max-tokens`. Checkpoints (`best.pt`, `last.pt`, `vocab.json`) go to
+`data/checkpoints/` and are git-ignored.
+
+Run tests with:
 
 ```bash
 pytest -q
