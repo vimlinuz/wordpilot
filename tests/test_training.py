@@ -14,8 +14,16 @@ def test_tokenizer_round_trip():
     tokenizer = Tokenizer.build("To be, or not to be.")
     assert tokenizer.tokens[:2] == ["<bos>", "<unk>"]
     ids = tokenizer.encode("to be, unknownword")
-    assert ids == [tokenizer.stoi["to"], tokenizer.stoi["be"], tokenizer.stoi[","], tokenizer.unk_id]
-    assert tokenizer.decode([tokenizer.stoi["To"], tokenizer.stoi["be"], tokenizer.stoi[","]]) == "To be,"
+    assert ids == [
+        tokenizer.stoi["to"],
+        tokenizer.stoi["be"],
+        tokenizer.stoi[","],
+        tokenizer.unk_id,
+    ]
+    assert (
+        tokenizer.decode([tokenizer.stoi["To"], tokenizer.stoi["be"], tokenizer.stoi[","]])
+        == "To be,"
+    )
 
 
 def test_windowed_dataset_pads_with_bos():
@@ -46,18 +54,29 @@ def test_short_training_run_writes_checkpoint(tmp_path):
     corpus.write_text("to be or not to be, that is the question. " * 20, encoding="utf-8")
     checkpoint_dir = tmp_path / "checkpoints"
 
-    assert main(
-        [
-            "--corpus", str(corpus),
-            "--checkpoint-dir", str(checkpoint_dir),
-            "--window", "3",
-            "--embedding-dim", "8",
-            "--hidden-dim", "8",
-            "--batch-size", "8",
-            "--epochs", "1",
-            "--val-frac", "0.2",
-        ]
-    ) == 0
+    assert (
+        main(
+            [
+                "--corpus",
+                str(corpus),
+                "--checkpoint-dir",
+                str(checkpoint_dir),
+                "--window",
+                "3",
+                "--embedding-dim",
+                "8",
+                "--hidden-dim",
+                "8",
+                "--batch-size",
+                "8",
+                "--epochs",
+                "1",
+                "--val-frac",
+                "0.2",
+            ]
+        )
+        == 0
+    )
 
     assert (checkpoint_dir / "vocab.json").is_file()
     checkpoint = torch.load(checkpoint_dir / "last.pt", map_location="cpu", weights_only=False)

@@ -41,6 +41,26 @@ Key flags: `--window` (context words), `--hidden-dim`, `--embedding-dim`, `--lr`
 `--val-frac`, `--max-vocab`, `--max-tokens`. Checkpoints (`best.pt`, `last.pt`, `vocab.json`) go to
 `data/checkpoints/` and are git-ignored.
 
+## Web app
+
+```bash
+python -m wordpilot.api
+```
+
+Open <http://127.0.0.1:8000>. The page is split into `static/index.html`, `static/styles.css`, and
+`static/app.js`. Predictions call `POST /predict` after a two-second pause.
+
+Keys: Ctrl+] / Ctrl+[ cycle suggestions, Tab accepts, Escape dismisses, Ctrl+Alt+Up / Down change
+temperature.
+
+## Formatting and tests
+
+Format the whole repo with treefmt (configured in `treefmt.nix`):
+
+```bash
+nix fmt
+```
+
 Run tests with:
 
 ```bash

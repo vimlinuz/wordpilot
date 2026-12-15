@@ -110,7 +110,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source-url", default=DEFAULT_SOURCE_URL)
     parser.add_argument("--raw-path", type=Path, default=DEFAULT_RAW_PATH)
     parser.add_argument("--out", dest="out_path", type=Path, default=DEFAULT_PROCESSED_PATH)
-    parser.add_argument("--force", action="store_true", help="re-download even if raw file is cached")
+    parser.add_argument(
+        "--force", action="store_true", help="re-download even if raw file is cached"
+    )
     parser.add_argument("--timeout", type=float, default=30.0)
     args = parser.parse_args(argv)
 

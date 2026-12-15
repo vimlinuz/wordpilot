@@ -1,0 +1,67 @@
+:root {
+  --ink: #12161d;
+  --ink-deep: #0b0e13;
+  --bone: #e8e1d3;
+  --mist: #98a4af;
+  --verdigris: #6f9e91;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 6vw, 80px);
+  background: var(--ink);
+  color: var(--bone);
+  font-family:
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+#writer {
+  width: min(72ch, 100%);
+  min-height: 520px;
+  outline: none;
+  font: inherit;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  caret-color: var(--verdigris);
+}
+
+#writer:empty::before {
+  content: attr(data-placeholder);
+  color: var(--mist);
+  opacity: 0.5;
+}
+
+.ghost {
+  color: var(--mist);
+  font-style: italic;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+#status {
+  position: fixed;
+  left: clamp(24px, 6vw, 80px);
+  bottom: clamp(20px, 5vw, 56px);
+  font-size: 14px;
+  color: var(--mist);
+  opacity: 0;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+
+#status.show {
+  opacity: 0.85;
+}
