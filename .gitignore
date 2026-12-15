@@ -221,4 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Downloaded/processed corpora (regenerate with `python -m wordpilot.data.fetch`)
+data/raw/
+data/processed/
 .direnv/
