@@ -129,15 +129,36 @@ writer.addEventListener("paste", (event) => {
   schedulePrediction();
 });
 
-writer.addEventListener("keydown", (event) => {
-  if (event.ctrlKey && (event.key === "]" || event.code === "BracketRight")) {
+document.addEventListener("keydown", (event) => {
+  if (
+    event.altKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    (event.key === "]" || event.code === "BracketRight")
+  ) {
     event.preventDefault();
     cycle(1);
     return;
   }
-  if (event.ctrlKey && (event.key === "[" || event.code === "BracketLeft")) {
+  if (
+    event.altKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    (event.key === "[" || event.code === "BracketLeft")
+  ) {
     event.preventDefault();
     cycle(-1);
+    return;
+  }
+  if (event.ctrlKey && event.key === "Enter") {
+    event.preventDefault();
+    insertAtCaret("\n");
+    schedulePrediction();
+    return;
+  }
+  if (event.key === "Enter") {
+    event.preventDefault();
+    if (suggestions.length) acceptSuggestion();
     return;
   }
   if (event.key === "Tab" && suggestions.length) {
