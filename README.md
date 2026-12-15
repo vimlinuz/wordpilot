@@ -62,6 +62,15 @@ Checkpoints (`best.pt`, `last.pt`, `vocab.json`) go to `data/checkpoints/` and a
 API loads `best.pt` by default. The flake installs CPU-only torch, so `--device cuda` will not work
 unless the flake is changed.
 
+### Training in the cloud
+
+For free hosted training, use [`notebooks/train_colab.ipynb`](notebooks/train_colab.ipynb) in Google
+Colab. The notebook already points at `https://github.com/vimlinuz/wordpilot.git`; select a GPU
+runtime (optional) and run the cells. It fetches the corpus, trains with `--device auto`, and copies the
+checkpoints to Google Drive so they survive the runtime. Kaggle Notebooks work too with the same
+commands (use `--device cuda` there); its ~30 GPU-hours/week quota is more predictable than Colab's
+dynamic one.
+
 ## Web app
 
 ```bash
